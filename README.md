@@ -42,81 +42,56 @@ Claude installs and updates the harness straight from GitHub, using your Mac's G
 
 You can close Terminal now. You won't need it again.
 
-> _Screenshot placeholder: Terminal after `gh auth login` says "Logged in as …"._
+When it works, the last lines look like this, with your own GitHub name:
+
+```text
+✓ Authentication complete.
+✓ Configured git protocol
+✓ Logged in as your-github-name
+```
 
 ### 2. Add the harness's marketplace
 
 A marketplace is a list of plugins Claude can install. The harness has its own.
 
-1. Open the Claude desktop app and go to the **Code** tab.
-2. Click **+** next to the message box, then **Plugins** → **Manage plugins**.
-3. Open **Marketplaces** and choose **Add marketplace**.
-4. Type the release repository's address, exactly as written at the top of this page, and confirm.
+1. In the Claude desktop app, open **Settings** → **Customize** → **Plugins**.
+2. Click **Add** (top right) and choose **Add marketplace**.
+3. Paste the release repository's address, exactly as written at the top of this page, and click **Sync**.
 
-> _Screenshot placeholder: the Add marketplace field with the address filled in._
+![The Add marketplace dialog with the address filled in](docs/images/add-marketplace.png)
 
 ### 3. Install the harness
 
-1. In **Manage plugins**, find **designer-harness** in the list of available plugins.
+1. In **Plugins**, find **Designer harness** in the list of available plugins.
 2. Click **Install**. Choose to install it for **you** (user), so it works in every project.
 3. Start a new session. The house rules are now active.
 
-> _Screenshot placeholder: designer-harness shown as installed._
+![Designer harness installed, with the Update button and the on/off switch](docs/images/plugin-installed.png)
 
 To check that it works, start a new session and ask: *"Which house rules are you following?"* Claude should list eight rules, starting with "Plain language and visuals".
 
-### 4. Turn on automatic updates
+### 4. Getting updates
 
-Claude doesn't update plugins from this kind of marketplace on its own until you switch it on. Do this once:
-
-1. In **Manage plugins**, open **Marketplaces**.
-2. Select **designer-harness**.
-3. Turn on **Auto-update**.
-
-From then on, new versions arrive by themselves a few minutes after you start a session. Start a new session to use them.
-
-> _Screenshot placeholder: the Auto-update switch turned on._
+When Kriszta tells you there's a new version, open **Settings** → **Customize** → **Plugins**, open **Designer harness** and click **Update**. Then start a new session.
 
 ### See which version you have
 
-In **Manage plugins**, open **designer-harness**. It shows a version number, or a short code made of letters and numbers (for example `a1b2c3d`). Send that to Kriszta when you report a problem.
+Ask Claude in any session: *"Which version of the designer-harness plugin do I have?"* It answers with a version number or a short code of letters and numbers (for example `9f8417d`). Send that to Kriszta when you report a problem.
 
-> _Screenshot placeholder: the plugin's details with the version or code highlighted._
+![Claude answering which version of the plugin is installed](docs/images/ask-version.png)
 
 ### Turn the harness off and on
 
 If you think the harness is causing a problem, you can switch it off to compare:
 
-1. In **Manage plugins**, find **designer-harness**.
-2. Switch it **off**. Start a new session: Claude now works without the house rules.
+1. In **Settings** → **Customize** → **Plugins**, open **Designer harness**.
+2. Switch it **off** with the switch at the top right. Start a new session: Claude now works without the house rules.
 3. Switch it **on** again the same way when you're done.
-
-> _Screenshot placeholder: the on/off switch for designer-harness._
 
 ### If something goes wrong
 
 - **The install or update fails, or nothing happens**: the GitHub sign-in usually needs redoing. Repeat step 1.
 - **"Repository not found"**: you don't have access to the release repository yet. Ask Kriszta.
-
----
-
-## Release process (for Kriszta)
-
-- **Develop** on `vajkri/designer-harness`. Nothing here reaches pilots.
-- **Release** by pushing to the release repository. Pilots get exactly what is pushed there, nothing else. The first time, create the release repository as a copy of this one in the IMPACT GitHub organisation, then add it as a second remote:
-
-  ```bash
-  git remote add impact git@github.com:IMPACT-ORG/designer-harness.git
-  ```
-
-  Each release after that:
-
-  ```bash
-  ./check.sh && git push impact main
-  ```
-
-- **No `version` during development.** `plugin/.claude-plugin/plugin.json` has no `version`, so every commit counts as a new version, and the plugin's details show the commit's short code. Because pilots only see what is pushed to the release repository, that push already controls what pilots get.
-- **When to set `version`**: once you want named releases (for example `1.0.0` when the pilot ends and the harness is shared more widely), or once the release repository receives commits that shouldn't reach pilots straight away. With a `version` set, pilots get **nothing** new until you raise it, so raise it in every release. Check a versioned release with `RELEASE=1 ./check.sh`; `claude plugin tag plugin` can then tag it.
 
 ---
 

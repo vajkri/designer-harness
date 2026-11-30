@@ -4,7 +4,7 @@
 #
 # The CLI's --strict counts "No version specified" as a warning, but the
 # harness deliberately has no version during development (every commit is
-# an update; see README, Releasing). So in development that one warning is
+# an update; see RELEASING.local.md). So in development that one warning is
 # allowed and nothing else is. Set RELEASE=1 to require a version and a
 # fully clean --strict run.
 . "$(dirname "$0")/lib.sh"
@@ -45,6 +45,6 @@ if [ "${RELEASE:-0}" = 1 ]; then
   [ "$has_version" = true ] || fail "RELEASE=1 but plugin.json has no version"
   pass "plugin.json has a version (release)"
 else
-  [ "$has_version" = false ] || fail "plugin.json has a version; leave it out during development (see README, Releasing)"
+  [ "$has_version" = false ] || fail "plugin.json has a version; leave it out during development (see RELEASING.local.md)"
   pass "plugin.json has no version (development)"
 fi
