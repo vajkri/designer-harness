@@ -1,0 +1,7 @@
+{
+  "name": "designer-harness",
+  "description": "House rules that make Claude Code work with a designer the way a careful frontend colleague would.",
+  "author": {
+    "name": "Kriszta Vajda"
+  }
+}
