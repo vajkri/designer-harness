@@ -7,7 +7,7 @@ The harness knows nothing about any specific project. Each project's own rules (
 What's inside:
 
 - **House rules**: always on in every session. They live in [`plugin/house-rules.md`](plugin/house-rules.md).
-- **Safety hook**: quietly blocks the few commands that can lose work or skip review (pushing to `main`, force pushing, deleting branches, throwing away uncommitted changes, `rm -rf`). Claude then explains in plain words what it did instead, for example opening a pull request. Everything else runs as usual, with no noticeable delay. The list of blocked commands and the hook's known limits are at the top of [`plugin/scripts/safety-hook.sh`](plugin/scripts/safety-hook.sh). GitHub branch protection on each project stays the real backstop.
+- **Safety hook**: quietly blocks the few commands that could lose work or skip review. Claude then explains in plain words what it did instead, for example opening a pull request. Everything else runs as usual, with no noticeable delay. The list of blocked commands and the hook's known limits are at the top of [`plugin/scripts/safety-hook.sh`](plugin/scripts/safety-hook.sh). GitHub branch protection on each project stays the real backstop.
 - More to come: three skills (accessibility check, edge-case states, design review).
 
 **Release repository**: `IMPACT-ORG/designer-harness` (placeholder until the IMPACT organisation copy exists). This is the address pilots install from. Everywhere below, "the release repository" means this one.
@@ -146,7 +146,7 @@ checks/NN-*.sh                    the individual checks, run in name order
 ./check.sh
 ```
 
-runs, in order: `claude plugin validate --strict` on the marketplace and the plugin, the house-rules size check (the injected text must stay within Claude Code's limit for hook context; the limit is set in `checks/20-house-rules.sh`), the safety-hook check, and the evals. The safety-hook check (`checks/30-safety-hook.sh`) feeds the hook a tool-call payload per case and checks block or allow, with and without `jq`, in throwaway git repos it creates itself. It also checks that each kind of block gives its own reason, and that the fast path costs at most 1 ms more than starting bash. It takes about a second and makes no Claude calls. The evals use real model calls (about $1 per full run) and need the `claude` CLI to be signed in. For a free check in a few seconds, skip them:
+runs, in order: `claude plugin validate --strict` on the marketplace and the plugin, the house-rules size check (the injected text must stay within Claude Code's limit for hook context; the limit is set in `checks/20-house-rules.sh`), the safety-hook check, and the evals. The safety-hook check (`checks/30-safety-hook.sh`) feeds the hook a tool-call payload per case and checks block or allow, with and without `jq`, in throwaway git repos it creates itself. It also checks that each kind of block gives its own reason, and that the fast path costs barely more than starting bash (the limit is set in `checks/30-safety-hook.sh`). It takes one to two seconds and makes no Claude calls. The evals use real model calls (about $1 per full run) and need the `claude` CLI to be signed in. For a free check in a few seconds, skip them:
 
 ```bash
 ./check.sh --no-evals
