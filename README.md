@@ -8,8 +8,8 @@ What's inside:
 
 - **House rules**: always on in every session. They live in [`plugin/house-rules.md`](plugin/house-rules.md).
 - **Safety hook**: quietly blocks the few commands that could lose work or skip review. Claude then explains in plain words what it did instead, for example opening a pull request. Everything else runs as usual, with no noticeable delay. The list of blocked commands and the hook's known limits are at the top of [`plugin/scripts/safety-hook.sh`](plugin/scripts/safety-hook.sh). GitHub branch protection on each project stays the real backstop.
-- **Accessibility check** skill: ask Claude to check a page, component or Figma layer for accessibility. It checks contrast, keyboard use (focus order), alt text and tap-target size, and answers in plain words: the problems that block people first, then the smaller ones, each with a concrete fix. It leaves out nitpicks. For a Figma layer, paste its link (this needs the Figma connector).
-- **Edge-case states** skill: ask Claude for the edge cases of a component or screen. You get the empty, error, loading and long-text states, plus real long Danish words such as *Abonnementsbetingelserne*, made in the form you work in: Storybook stories, an HTML sketch, or a list to build in Figma.
+- **Accessibility check**: ask Claude to check a page, component or Figma layer for accessibility. You get the problems in plain words, the ones that block people first, each with a concrete fix. For a Figma layer, paste its link (this needs the Figma connector). What it checks: [`plugin/skills/accessibility-check/SKILL.md`](plugin/skills/accessibility-check/SKILL.md).
+- **Edge-case states**: ask Claude for the edge cases of a component or screen, including real long Danish words. You get them in the form you work in: Storybook stories, an HTML sketch, or a list to build in Figma. Which states: [`plugin/skills/edge-case-states/SKILL.md`](plugin/skills/edge-case-states/SKILL.md).
 - More to come: the design review skill.
 
 **Release repository**: `IMPACT-ORG/designer-harness` (placeholder until the IMPACT organisation copy exists). This is the address pilots install from. Everywhere below, "the release repository" means this one.
@@ -112,7 +112,7 @@ plugin/                           the harness plugin (what designers install)
   hooks/hooks.json                hooks: SessionStart injects the house rules; PreToolUse runs the safety hook
   scripts/house-rules.sh          prints house-rules.md for the SessionStart hook
   scripts/safety-hook.sh          the safety hook; its blocked-command list and known limits live here
-  skills/<name>/SKILL.md          the skills: accessibility-check, edge-case-states
+  skills/<name>/SKILL.md          one folder per skill
   evals/<case>/                   eval cases for `claude plugin eval`
 check.sh                          the one command that checks everything
 checks/NN-*.sh                    the individual checks, run in name order

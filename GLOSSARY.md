@@ -41,7 +41,7 @@ The category of a finding: Structure, Token, Component, Typography, Naming, Fide
 _Avoid_: Category, label
 
 **Severity**:
-How much a finding matters: Fix (breaks the design system or handoff) or Polish (worth doing, not blocking).
+How much a problem matters: Fix (breaks the design system or handoff, or blocks someone from using the design) or Polish (worth doing, not blocking). Design review findings and accessibility check results both use it.
 _Avoid_: Priority, level
 
 **Source**:

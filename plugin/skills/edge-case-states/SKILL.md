@@ -15,7 +15,7 @@ Make the states a developer will otherwise ask about, so the designer can design
 | An HTML sketch | One HTML page showing the sketch once per state, side by side and labelled, built from the sketch's own markup. |
 | Figma, or nothing built yet | A list to build in Figma: per state, what changes on screen and the exact content to use. No code. |
 
-If the form isn't clear from the request or the files, ask in one question. For code, use the project's tokens and components (for example its existing spinner or skeleton for loading).
+If the form isn't clear from the request or the files, ask in one question. For loading in code, use the project's existing spinner or skeleton if it has one.
 
 ## 2. Cover the five states
 

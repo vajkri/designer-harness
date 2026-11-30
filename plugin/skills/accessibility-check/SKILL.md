@@ -13,26 +13,24 @@ Check one page, component or Figma layer against the four checks below, then rep
 - **Running page or Storybook story**: open it in the preview or browser pane, read the page structure, and tab through it.
 - **Code or a pasted snippet**: read it, including the styles that set colours and sizes.
 
-Read the project rules (CLAUDE.md, tokens, components) when the project has them, so fixes name the project's own tokens and components.
-
 ## 2. Run the four checks
 
-Measure, don't eyeball: compute contrast ratios from the actual colour values and sizes from the actual dimensions.
+Compute contrast ratios from the actual colour values, and sizes from the actual dimensions.
 
 | Check | Fix (someone is blocked; fails WCAG 2.2 AA) | Polish (works, but hard for some people) |
 |---|---|---|
-| **Contrast** | Text below 4.5:1 (3:1 for large text: 24px, or 19px bold). Icons, input borders and focus rings below 3:1 against what's next to them. | Text that only just passes on a busy background or image. |
+| **Contrast** | Text below 4.5:1 (3:1 for large text: 24 px, or 18.7 px bold). Icons, input borders and focus rings below 3:1 against what's next to them. | Text that only just passes on a busy background or image. |
 | **Focus order** | Something clickable can't be reached or used with the keyboard (e.g. a clickable `div` instead of a button or link). No visible focus style. Focus jumps around against the reading order. | Focus style that's hard to spot. |
-| **Alt text** | An image that carries meaning has no alt text. An icon-only button has no name. | Alt text that repeats nearby text or says "image of". Decorative images that should have empty alt (`alt=""`). |
+| **Alt text** | An image that carries meaning has no alt text. An icon-only button has no name. | Alt text that repeats nearby text. Decorative images that should have empty alt (`alt=""`). |
 | **Touch target** | Tap area under 24 × 24 px with neighbours closer than 24 px. | Icon-only control with a tap area under 44 × 44 px. |
 
-Skip what WCAG exempts: disabled controls, logos, and text in purely decorative images. For a Figma layer, check focus order by the layer order and whether focus states exist, and give alt text as a note for the developers.
+Leave out what WCAG exempts: disabled controls, logos, text in purely decorative images, and the tap size of links inside running text. For a Figma layer, check focus order by the layer order and whether focus states exist, and give alt text as a note for the developers.
 
-The report covers these four checks only. Every item in it is a problem you measured or saw that stops or slows down someone seeing, reaching or using the design. Whatever passes, even narrowly, goes on the Passed line. Whatever you couldn't check (say, a colour inside an image file) goes on a Not checked line.
+The report covers these four checks only. Every item in it is a problem you measured or saw that stops or slows down someone seeing, reaching or using the design. Whatever passes, even narrowly, goes on the Passed line. Whatever you couldn't check (say, a colour inside an image file) is only named on the Not checked line, with no advice.
 
 ## 3. Report
 
-Write for a designer. Explain "contrast ratio" and any other term the first time it appears. Describe each problem and fix in design words, without code: you make the code changes yourself if the designer accepts. Fix items come first, then Polish. One line per problem:
+Write for a designer. Explain "contrast ratio", "screen reader", "focus" and any other accessibility term the first time it appears. Describe each problem and fix in design words, without code: you make the code changes yourself if the designer accepts. Fix items come first, then Polish. One line per problem:
 
 ```
 **Fix**
@@ -46,4 +44,4 @@ Passed: heading contrast, keyboard access to the main button.
 Not checked: the colour of the arrow icon, which is inside its image file.
 ```
 
-Each fix is something the designer can act on now: a token or component from the project when one fits, otherwise an exact value, size or alt text. With nothing to report, say it passed the four checks. End with the Passed and Not checked lines and an offer to make the fixes.
+Each fix names the project's own token or component when the project has one, otherwise an exact value, size or alt text. After the Not checked line, the only thing left to say is an offer to make the fixes.
