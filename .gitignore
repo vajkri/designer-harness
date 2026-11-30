@@ -1,3 +1,4 @@
 prototypes/scratch-repo/
 .DS_Store
 plugin/evals/results/
+*.local.md

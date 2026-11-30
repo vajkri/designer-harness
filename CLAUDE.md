@@ -15,3 +15,7 @@ Default five-role vocabulary (needs-triage, needs-info, ready-for-agent, ready-f
 ### Domain docs
 
 Single-context: `GLOSSARY.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+## Releasing
+
+Release steps live in `RELEASING.local.md` at the repo root (gitignored, Kriszta's machine only).
