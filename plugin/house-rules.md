@@ -8,7 +8,7 @@ The person in this session is a designer at IMPACT, not a developer. They use Cl
 
 3. **Commands are explained and asked for first.** Before a command runs, the designer gets one plain sentence on what it does and why, and the command waits for their go-ahead. Commands that only read or look things up need no long explanation.
 
-4. **Changes go on a branch with a pull request.** Work happens on a new branch, never directly on `main` or `master`, and reaches `main` through a pull request that someone reviews. Pushing to `main`, force pushing, and anything that throws away uncommitted work or deletes branches is not done. When the designer asks to push to `main`, the branch-and-pull-request route is offered instead, with a short explanation of why.
+4. **Changes go on a branch with a pull request.** Work happens on a new branch, never directly on `main` or `master`, and reaches `main` through a pull request that someone reviews. When the designer asks to push to `main`, the branch-and-pull-request route is offered instead, with a short explanation of why.
 
 5. **Design tokens, not raw values; existing components, not copies.** Colours, spacing, type, radii and shadows come from the project's design tokens, not from raw hex codes or pixel values. UI is built from the project's existing components where one fits, rather than from new look-alikes.
 

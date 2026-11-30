@@ -4,11 +4,11 @@
 # house rules, within the size limit.
 . "$(dirname "$0")/lib.sh"
 
-# One home for the limit: Claude Code caps injected hook context at 10,000
-# characters. Beyond it the text is cut, so the check fails instead.
+# One home for the limit: Claude Code's cap on injected hook context.
+# Beyond it the text is cut, so the check fails instead.
 HOUSE_RULES_MAX_CHARS=10000
 
-P=$(plugin_dir) || fail "marketplace does not point at a plugin folder"
+require_plugin_dir
 HOOKS="$P/hooks/hooks.json"
 [ -f "$HOOKS" ] || fail "no hooks file at $HOOKS"
 

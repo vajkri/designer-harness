@@ -13,7 +13,11 @@
 unexpected_findings() {
   jq -r --arg release "${RELEASE:-0}" '
     [.. | objects | (.errors? // empty), (.warnings? // empty) | .[]]
-    | map(select($release == "1" or ((.path | test("version$")) and (.message | startswith("No version specified"))) | not))
+    | map(select(
+        ($release != "1"
+         and ((.path // "") | test("version$"))
+         and ((.message // "") | startswith("No version specified")))
+        | not))
     | .[] | "\(.path): \(.message)"'
 }
 
@@ -33,7 +37,7 @@ validate() {  # $1 = label, $2 = path
 [ -f "$MARKETPLACE_JSON" ] || fail "marketplace manifest missing: $MARKETPLACE_JSON"
 validate "marketplace manifest" "$REPO_ROOT"
 
-P=$(plugin_dir) || fail "marketplace does not point at a plugin folder"
+require_plugin_dir
 validate "plugin" "$P"
 
 has_version=$(jq 'has("version")' "$P/.claude-plugin/plugin.json")

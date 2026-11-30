@@ -144,7 +144,7 @@ checks/NN-*.sh                    the individual checks, run in name order
 ./check.sh
 ```
 
-runs, in order: `claude plugin validate --strict` on the marketplace and the plugin, the house-rules size check (the injected text must stay within Claude Code's 10,000-character limit; the limit lives in `checks/20-house-rules.sh`), and the evals. The evals use real model calls (about $1 per full run) and need the `claude` CLI to be signed in. For a free check in a few seconds, skip them:
+runs, in order: `claude plugin validate --strict` on the marketplace and the plugin, the house-rules size check (the injected text must stay within Claude Code's limit for hook context; the limit is set in `checks/20-house-rules.sh`), and the evals. The evals use real model calls (about $1 per full run) and need the `claude` CLI to be signed in. For a free check in a few seconds, skip them:
 
 ```bash
 ./check.sh --no-evals

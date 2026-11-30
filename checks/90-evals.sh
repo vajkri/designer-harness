@@ -9,7 +9,7 @@ if [ "${SKIP_EVALS:-0}" = 1 ]; then
   exit 0
 fi
 
-P=$(plugin_dir) || fail "marketplace does not point at a plugin folder"
+require_plugin_dir
 # --no-publish keeps the report on this machine instead of claude.ai.
 claude plugin eval "$P" --trust-plugin --no-publish "$@" || fail "evals failed or scored below threshold (report under $P/evals/results/)"
 pass "evals pass"

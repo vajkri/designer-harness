@@ -1,14 +1,15 @@
 {
   "name": "designer-harness",
-  "owner": { "name": "Kriszta Vajda" },
+  "owner": {
+    "name": "Kriszta Vajda"
+  },
   "metadata": {
     "description": "IMPACT's designer harness for Claude Code."
   },
   "plugins": [
     {
       "name": "designer-harness",
-      "source": "./plugin",
-      "description": "House rules, a safety hook and skills that make Claude Code work the way a careful frontend colleague would with a designer."
+      "source": "./plugin"
     }
   ]
 }

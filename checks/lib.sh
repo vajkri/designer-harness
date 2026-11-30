@@ -9,5 +9,10 @@ plugin_dir() {
   (cd "$REPO_ROOT" && cd "$src" && pwd)
 }
 
+# Sets P to the plugin folder, or fails the check.
+require_plugin_dir() {
+  P=$(plugin_dir) || fail "marketplace does not point at a plugin folder"
+}
+
 pass() { printf '  ok   %s\n' "$1"; }
 fail() { printf '  FAIL %s\n' "$1" >&2; exit 1; }
