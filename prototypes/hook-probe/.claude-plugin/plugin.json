@@ -1,0 +1,5 @@
+{
+  "name": "hook-probe",
+  "version": "0.0.1",
+  "description": "PROTOTYPE, throwaway: probes SessionStart + PreToolUse(Bash) plugin hooks for the designer harness."
+}

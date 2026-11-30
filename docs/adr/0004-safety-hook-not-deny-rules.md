@@ -1,0 +1,3 @@
+# Destructive git and rm commands are blocked by a plugin hook, not deny rules
+
+GitHub branch protection is the real backstop; on the designer's machine a PreToolUse shell hook in the plugin blocks pushes to main, force pushes, hard resets, branch deletion, `rm -rf` and commands that discard uncommitted work. Permission deny rules would be simpler, but a plugin cannot ship them, they match command text only (missing e.g. a plain `git push` while on main), and they cannot explain the block in designer language. The hook costs no tokens and about 0.3 ms on the common path. Managed settings would be binding but need IT and are not used for the pilot.
