@@ -8,7 +8,9 @@ What's inside:
 
 - **House rules**: always on in every session. They live in [`plugin/house-rules.md`](plugin/house-rules.md).
 - **Safety hook**: quietly blocks the few commands that could lose work or skip review. Claude then explains in plain words what it did instead, for example opening a pull request. Everything else runs as usual, with no noticeable delay. The list of blocked commands and the hook's known limits are at the top of [`plugin/scripts/safety-hook.sh`](plugin/scripts/safety-hook.sh). GitHub branch protection on each project stays the real backstop.
-- More to come: three skills (accessibility check, edge-case states, design review).
+- **Accessibility check**: ask Claude to check a page, component or Figma layer for accessibility. You get the problems in plain words, the ones that block people first, each with a concrete fix. For a Figma layer, paste its link (this needs the Figma connector). What it checks: [`plugin/skills/accessibility-check/SKILL.md`](plugin/skills/accessibility-check/SKILL.md).
+- **Edge-case states**: ask Claude for the edge cases of a component or screen, including real long Danish words. You get them in the form you work in: Storybook stories, an HTML sketch, or a list to build in Figma. Which states: [`plugin/skills/edge-case-states/SKILL.md`](plugin/skills/edge-case-states/SKILL.md).
+- More to come: the design review skill.
 
 **Release repository**: `IMPACT-ORG/designer-harness` (placeholder until the IMPACT organisation copy exists). This is the address pilots install from. Everywhere below, "the release repository" means this one.
 
@@ -110,6 +112,7 @@ plugin/                           the harness plugin (what designers install)
   hooks/hooks.json                hooks: SessionStart injects the house rules; PreToolUse runs the safety hook
   scripts/house-rules.sh          prints house-rules.md for the SessionStart hook
   scripts/safety-hook.sh          the safety hook; its blocked-command list and known limits live here
+  skills/<name>/SKILL.md          one folder per skill
   evals/<case>/                   eval cases for `claude plugin eval`
 check.sh                          the one command that checks everything
 checks/NN-*.sh                    the individual checks, run in name order
@@ -121,16 +124,18 @@ checks/NN-*.sh                    the individual checks, run in name order
 ./check.sh
 ```
 
-runs, in order: `claude plugin validate --strict` on the marketplace and the plugin, the house-rules size check (the injected text must stay within Claude Code's limit for hook context; the limit is set in `checks/20-house-rules.sh`), the safety-hook check, and the evals. The safety-hook check (`checks/30-safety-hook.sh`) feeds the hook a tool-call payload per case and checks block or allow, with and without `jq`, in throwaway git repos it creates itself. It also checks that each kind of block gives its own reason, and that the fast path costs barely more than starting bash (the limit is set in `checks/30-safety-hook.sh`). It takes one to two seconds and makes no Claude calls. The evals use real model calls (about $1 per full run) and need the `claude` CLI to be signed in. For a free check in a few seconds, skip them:
+runs, in order: `claude plugin validate --strict` on the marketplace and the plugin, the house-rules size check (the injected text must stay within Claude Code's limit for hook context; the limit is set in `checks/20-house-rules.sh`), the safety-hook check, and the skills check (each SKILL.md stays short and names no project; both set in `checks/40-skills.sh`). The safety-hook check (`checks/30-safety-hook.sh`) feeds the hook a tool-call payload per case and checks block or allow, with and without `jq`, in throwaway git repos it creates itself. It also checks that each kind of block gives its own reason, and that the fast path costs barely more than starting bash (the limit is set in `checks/30-safety-hook.sh`). It takes one to two seconds and makes no Claude calls, and neither does `./check.sh` as a whole.
+
+The evals are opt-in. They use real model calls (about $5 and 20 minutes for a full run) and need the `claude` CLI to be signed in. Run all of them before every release:
 
 ```bash
-./check.sh --no-evals
+./check.sh --evals
 ```
 
-To run one eval case once while working on it:
+Anything after `--evals` goes to `claude plugin eval`. While working on one case, run only that case, once:
 
 ```bash
-./checks/90-evals.sh --case replies-in-danish --runs 1
+./check.sh --evals --case replies-in-danish --runs 1
 ```
 
 The CLI's `--strict` treats "no version" as a warning. Because the harness deliberately has no version during development, the validation check allows that one warning and fails on anything else.
@@ -140,5 +145,5 @@ The CLI's `--strict` treats "no version" as a warning. Because the harness delib
 - **A check**: add a numbered script to `checks/` (for example `checks/40-skills.sh`). `check.sh` picks it up. Source `checks/lib.sh` for `plugin_dir`, `pass` and `fail`.
 - **A hook**: add it to `plugin/hooks/hooks.json`, with its script in `plugin/scripts/`.
 - **A blocked command**: add the rule and its reason to `plugin/scripts/safety-hook.sh` (the reasons are at the top, written for designers: what Claude did instead, in plain words), and add block cases plus allowed look-alikes to `checks/30-safety-hook.sh`. If it can be dodged, add a line to the known limits in the same script.
-- **A skill**: add `plugin/skills/<name>/SKILL.md`. Validation covers it automatically.
-- **An eval case**: add a folder under `plugin/evals/` with `prompt.md` and `graders/*.md` (`claude plugin eval init --bare <name>`, run from `plugin/`, scaffolds one). The eval check runs every case it finds.
+- **A skill**: add `plugin/skills/<name>/SKILL.md`. Validation and the skills check cover it automatically. Add eval cases for it: one where it should start, one where it shouldn't, and its output format. Run just those cases with `./check.sh --evals --case '<glob>'`.
+- **An eval case**: add a folder under `plugin/evals/` with `prompt.md` and `graders/*.md` (`claude plugin eval init --bare <name>`, run from `plugin/`, scaffolds one). The eval check runs every case it finds. To check that a skill starts, or stays out of a request, copy a `uses-*.md` or `skips-*.md` grader from an existing case.
